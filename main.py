@@ -86,6 +86,29 @@ def 분석하고_출력하기(남김, 설정):
     else:
         print("전체 평균: 분석할 행이 없습니다")
 
+def 찾기(남김, 검색어):
+    검색어 = 검색어.strip().casefold()
+    if not 검색어:
+        return []
+
+    return [
+        행 for 행 in 남김
+        if any(검색어 in str(값).casefold() for 값 in 행)
+    ]
+
+
+def 검색결과_출력하기(남김, 검색어):
+    if not 검색어.strip():
+        return
+
+    결과 = 찾기(남김, 검색어)
+    if not 결과:
+        print("검색 결과가 없습니다")
+        return
+
+    print("[검색 결과]")
+    for 날짜, 분류, 금액 in 결과:
+        print(f"{날짜} | {분류} | {금액}")
 
 def main():
     설정 = config.설정()
@@ -101,6 +124,8 @@ def main():
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
 
     분석하고_출력하기(남김, 설정)
+    검색어 = input("검색어를 입력하세요 (Enter로 건너뛰기): ")
+    검색결과_출력하기(남김, 검색어)
 
 
 if __name__ == "__main__":
